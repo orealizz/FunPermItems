@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+target/
+
+*.log
+AGENTS.md
+**/AGENTS.md
+.release-deps/

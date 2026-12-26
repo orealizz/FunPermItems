@@ -1,0 +1,53 @@
+{
+  "title": "<b><#009900>● <#4D4D4D>Подтверждение действия",
+  "rows": 5,
+  "pattern": [
+    "XXYXXXNXX",
+    "XYYYXNNNX",
+    "YYYYINNNN",
+    "XYYYXNNNX",
+    "XXYXXXNXX"
+  ],
+  "nodes": {
+    "X": {
+      "material": "gray_stained_glass_pane",
+      "name": " ",
+      "lore": []
+    }
+  },
+  "templates": {
+    "confirm": {
+      "material": "lime_stained_glass_pane",
+      "name": "<green>Подтвердить",
+      "lore": []
+    },
+    "cancel": {
+      "material": "red_stained_glass_pane",
+      "name": "<red>Отмена",
+      "lore": []
+    },
+    "overwrite": {
+      "material": "yellow_stained_glass_pane",
+      "name": "<#00FF00>[Подтвердить]",
+      "lore": [
+        "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы перейти",
+        "",
+        "<#FFFF00>⚠<#FFFFE6> Модификатор уже<#FF6600> активирован<#FFFFE6>!",
+        "<#FF6600>⌛<#FFFFE6> Оставшееся время:<#FFFF00> $time",
+        "",
+        "<#FFFFE6>Действие приведёт к<#FFFF00> перезаписи",
+        "<#FFFFE6>текущего эффекта модификатора!"
+      ]
+    },
+    "keep": {
+      "material": "red_stained_glass_pane",
+      "name": "<#FF0000>[Отменить]",
+      "lore": [
+        "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы вернуться",
+        "",
+        "<#FFFFE6>Текущий эффект модификатора",
+        "<#FFFFE6>останется<#FFFF00> без изменений<#FFFFE6>."
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+messages:
+  prefixes:
+    info: "<#FF6600>[i] "
+    error: "<#FF0000>[✘] "
+    warning: "<#FFFF00>[⚠] "
+    success: "<#00FF00>[✔] "
+  not-found-item: "<prefix_error><#FFFFE6>Не найден предмет для активации!"
+  cannot-activate-in-pvp: "<prefix_warning><#FFFFE6>В бою нельзя активировать модификатор."
+  successfully-activated: "<prefix_success><#FFFFE6>Модификатор активирован успешно!"
+  unavailable: "<prefix_error><#FFFFE6>Модификаторы временно недоступны. Попробуйте позже."
+  busy: "<prefix_warning><#FFFFE6>Слишком много запросов. Попробуйте позже."
+  player-only: "<prefix_error><#FFFFE6>Команда доступна только игрокам."
+  history:
+    header: "<prefix_info><#FFFFE6>Активные модификаторы игрока <#FFFF00><player>"
+    empty: "<prefix_info><#FFFFE6>Нет активных модификаторов. <hover><#FF6600>Нажмите, чтобы открыть магазин</hover>"
+    hover: "<click:run_command:'/tshop modifiers'>"
+    format: "<hover><#FFFF00>● <name> <#FFFFE6>- осталось <#56FE54><time></hover>"

@@ -1,0 +1,59 @@
+name: Release
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funpermitems-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Подготовка зависимостей
+        run: |
+          mkdir -p .release-deps
+          gh release download v1.0.0 --repo orealizz/FunLibrary --pattern 'FunLibrary-1.0.0.jar' --pattern 'FunLibrary-1.0.0.jar.sha256' --dir .release-deps
+          (cd .release-deps && sha256sum --check FunLibrary-1.0.0.jar.sha256)
+          gh release download v1.0.0 --repo orealizz/FunItems --pattern 'FunItems-1.0.0.jar' --pattern 'FunItems-1.0.0.jar.sha256' --dir .release-deps
+          (cd .release-deps && sha256sum --check FunItems-1.0.0.jar.sha256)
+          gh release download v1.0.0 --repo orealizz/AGUI-new --pattern 'AdrenalinGUI-1.0.0.jar' --pattern 'AdrenalinGUI-1.0.0.jar.sha256' --dir .release-deps
+          (cd .release-deps && sha256sum --check AdrenalinGUI-1.0.0.jar.sha256)
+      - name: Сборка и тесты
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon clean build -PfunLibraryJar="$PWD/.release-deps/FunLibrary-1.0.0.jar" -PguiJar="$PWD/.release-deps/AdrenalinGUI-1.0.0.jar" -PfunItemsJar="$PWD/.release-deps/FunItems-1.0.0.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FunPermItems-jar
+          path: build/libs/FunPermItems-*.jar
+          if-no-files-found: error
+      - name: Публикация релиза
+        run: |
+          version=$(sed -nE 's/^version = "([^"]+)"[[:space:]]*$/\1/p' build.gradle.kts)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-SNAPSHOT)?$ ]]
+          if [[ "$version" == *-SNAPSHOT ]]; then exit 0; fi
+          jar="build/libs/FunPermItems-$version.jar"
+          test -s "$jar"
+          unzip -p "$jar" plugin.yml | tr -d '\r' | grep -Fx "version: '$version'"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          (cd build/libs && sha256sum "FunPermItems-$version.jar" > "FunPermItems-$version.jar.sha256")
+          git_ref="$GITHUB_SHA"
+          gh release create "v$version" "$jar" "$jar.sha256" --repo "$GITHUB_REPOSITORY" --target "$git_ref" --title "FunPermItems $version" --notes "Сборка FunPermItems $version. JAR и SHA-256 приложены к релизу."

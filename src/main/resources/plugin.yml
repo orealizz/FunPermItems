@@ -1,0 +1,14 @@
+name: FunPermItems
+version: '${version}'
+main: su.funtime.permitems.FunPermItems
+api-version: '26.3'
+depend: [FunLibrary, FunItems, LuckPerms, AdrenalinGUI]
+softdepend: [AntiRelog]
+commands:
+  modifiers:
+    description: Активные модификаторы
+  funpermitems:
+    permission: funpermitems.admin
+permissions:
+  funpermitems.admin:
+    default: op

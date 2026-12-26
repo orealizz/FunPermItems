@@ -1,0 +1,42 @@
+
+storage:
+  type: sqlite
+  name: funpermitems
+  host: 127.0.0.1:8804
+  username: root
+  password: ""
+
+
+items:
+  fix:
+    key: "funitems:modificator-fix"
+    duration: 1h
+    permissions: [funessentials.command.fix]
+  fly:
+    key: "funitems:modificator-fly"
+    duration: 3h
+    permissions: [ftutils.fly, essentialf.fly]
+  anvil:
+    key: "funitems:modificator-anvil"
+    duration: 3d
+    permissions: [funessentials.command.anvil]
+  move:
+    key: "funitems:modificator-move"
+    duration: 3d
+    permissions: [funessentials.command.jump, funessentials.command.top]
+  setwarp:
+    key: "funitems:modificator-setwarp"
+    duration: 3d
+    permissions: [funessentials.command.setwarp]
+  ec:
+    key: "funitems:modificator-ec"
+    duration: 3d
+    permissions: [funessentials.command.enderchest]
+  ad:
+    key: "funitems:modificator-ad"
+    duration: 3d
+    permissions: [funessentials.command.ad, funessentials.command.buy, funessentials.command.sell, funessentials.command.bc, funessentials.command.me, funessentials.command.dchat]
+  premium:
+    key: "funitems:modificator-premium"
+    duration: 3d
+    permissions: [funtime.premium]
