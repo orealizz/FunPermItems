@@ -56,7 +56,10 @@ class ActivationManager(private val manager: PermItemManager, private val combat
         val item = session.item
         val consumed = session.original.asOne()
         val label = consumed.effectiveName()
-        val refund = {
+        var taken = false
+        val refund = refund@ {
+            if (!taken) return@refund
+            taken = false
             val target = manager.plugin.server.getPlayer(uuid)
             if (target != null) {
                 manager.give(target, consumed)
@@ -72,11 +75,17 @@ class ActivationManager(private val manager: PermItemManager, private val combat
                 manager.permissions.change(db, uuid, item.id, old, grant)
                 true
             }
+        }, before = {
+            if (!valid(player, session)) false
+            else {
+                player.inventory.setItemInMainHand(session.original.clone().subtract(1))
+                taken = true
+                true
+            }
         }) { success ->
             if (!success) refund()
             else if (player.isOnline) player.sendMessage(config.messages.text(SUCCESS.message, label, remaining(item.seconds)))
         }
         if (!started) return send(player, BUSY)
-        player.inventory.setItemInMainHand(session.original.clone().subtract(1))
     }
 }

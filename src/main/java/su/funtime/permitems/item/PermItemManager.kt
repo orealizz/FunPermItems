@@ -40,10 +40,14 @@ class PermItemManager(val plugin: JavaPlugin, initial: PluginConfiguration, val 
     override fun active(uuid: UUID): CompletableFuture<Map<String, PermissionGrant>> =
         database.thenApplyAsync({ it.load(uuid, now()).toMap() }, worker::execute)
 
-    fun <T> submit(uuid: UUID, failure: () -> Unit, work: (PermItemStorage) -> T, done: (T) -> Unit): Boolean {
+    fun <T> submit(uuid: UUID, failure: () -> Unit, work: (PermItemStorage) -> T, before: () -> Boolean = { true }, done: (T) -> Unit): Boolean {
         check(Bukkit.isPrimaryThread())
         if (closed) return false
-        return operations.submit(uuid, failure) { finish ->
+        return operations.submit(uuid, failure) launch@ { finish ->
+            if (!before()) {
+                finish()
+                return@launch
+            }
             val future = database.thenApplyAsync(work, worker::execute)
             running.add(future)
             future.whenComplete { result, error ->
